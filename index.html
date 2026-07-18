@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charlotte Tilbury - Pillow Talk Campus Tour</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+
+    <!-- ================= HOME PAGE ================= -->
+    <section id="home-page" class="view-section">
+        <div class="home-container">
+            <div class="home-nav">
+                <button class="nav-text-btn" onclick="showSection('shop-page')">SHOP</button>
+                <button class="nav-text-btn" onclick="showSection('about-page')">ABOUT</button>
+            </div>
+            
+            <div class="home-main-content">
+                <div class="ct-home-logo-box">
+                    <h2>CharlotteTilbury</h2>
+                </div>
+                <div class="ct-home-tagline-box">
+                    <img src="img/index.jpg" class="full-banner-img" alt="Main Banner">
+                    <h1 class="main-tagline">COMING TO MALAYSIA FOR<br>OUR SPECIAL NEWEST<br>LUXURY EDITION LAUNCH!</h1>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SHOP PAGE ================= -->
+    <section id="shop-page" class="view-section hidden">
+        <div class="shop-nav-header">
+            <button onclick="selectProduct('eyeshadow')">Eyeshadow</button>
+            <button onclick="selectProduct('mascara')">Mascara</button>
+            <button onclick="selectProduct('blusher')">Blusher</button>
+            <button onclick="showSection('home-page')" class="nav-home-icon"><i class="fa-solid fa-house"></i></button>
+            <button onclick="selectProduct('lipstick')">Lipstick</button>
+            <button onclick="selectProduct('contour')">Contour</button>
+            <button onclick="selectProduct('lipliner')">Lipliner</button>
+        </div>
+
+        <div class="shop-hero-banner">
+            <img src="img/shop.jpg" class="full-banner-img" alt="Shop Hero Banner">
+        </div>
+    </section>
+
+    <!-- ================= PRODUCT DETAIL PAGE ================= -->
+    <section id="product-detail-page" class="view-section hidden">
+        <div class="product-top-nav">
+            <button onclick="showSection('shop-page')" class="top-nav-icon"><i class="fa-solid fa-house"></i></button>
+            <button onclick="showSection('cart-page')" class="top-nav-icon"><i class="fa-solid fa-cart-shopping"></i></button>
+            <div class="top-nav-brand">
+                <h2>CharlotteTilbury</h2>
+            </div>
+        </div>
+
+        <div class="product-layout-container">
+            <div class="prod-left-col">
+                <h1 id="dyn-prod-category-title" class="prod-cat-title">Mascara</h1>
+                <p id="dyn-prod-sub-badge" class="prod-sub-badge">Pillow Talk PUSH UP LASHES!</p>
+
+                <div class="luxury-info-card">
+                    <h2 id="dyn-card-title">PILLOW TALK PUSH UP LASHES! MASCARA SUPER BLACK 10 ML</h2>
+                    <p id="dyn-card-sub">SUPER BLACK 10 ML</p>
+                    <div class="rating-stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-regular fa-star"></i>
+                        <span>4.1 (5230)</span>
+                    </div>
+                </div>
+
+                <button id="dyn-buy-button" class="luxury-buy-btn" onclick="addToCart()">BUY NOW</button>
+            </div>
+
+            <div class="prod-right-col">
+                <div class="product-image-box">
+                    <img id="dyn-prod-img" src="" alt="Product Image">
+                </div>
+                <div class="qty-control-wrapper">
+                    <button class="qty-circle-btn" onclick="adjustQty(-1)">-</button>
+                    <span id="dyn-qty-display" class="qty-num">0</span>
+                    <button class="qty-circle-btn" onclick="adjustQty(1)">+</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CART PAGE ================= -->
+    <section id="cart-page" class="view-section hidden">
+        <div class="product-top-nav">
+            <button onclick="showSection('shop-page')" class="top-nav-icon"><i class="fa-solid fa-house"></i></button>
+            <div class="top-nav-brand"><h2>CharlotteTilbury</h2></div>
+        </div>
+
+        <div class="cart-wrapper">
+            <h1 class="cart-title">LUXURY SHOPPING BAG</h1>
+            <div id="cart-items-container"></div>
+            <div class="cart-summary-box">
+                <h2>Total: USD $<span id="cart-grand-total">0.00</span></h2>
+                <button class="luxury-buy-btn" onclick="showSection('shipping-page')">PROCEED TO CHECKOUT</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SHIPPING PAGE ================= -->
+    <section id="shipping-page" class="view-section hidden">
+        <div class="product-top-nav">
+            <button onclick="showSection('cart-page')" class="top-nav-icon"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <div class="top-nav-brand"><h2>CharlotteTilbury</h2></div>
+        </div>
+
+        <div class="shipping-grid">
+            <div class="shipping-card">
+                <h2>SHIPPING ADDRESS</h2>
+                <form id="shipping-form" onsubmit="processOrder(event)">
+                    <label>Full Name</label>
+                    <input type="text" id="ship-name" required placeholder="Enter your full name">
+
+                    <label>Address</label>
+                    <input type="text" id="ship-address" required placeholder="Street address, unit, suite">
+
+                    <label>Postcode</label>
+                    <input type="text" id="ship-postcode" required placeholder="e.g. 50450">
+
+                    <label>Phone Number</label>
+                    <input type="tel" id="ship-phone" required placeholder="e.g. +6012-3456789">
+            </div>
+
+            <div class="shipping-card">
+                <h2>PAYMENT</h2>
+                <div class="payment-methods">
+                    <label class="pay-option">
+                        <input type="radio" name="payment_opt" checked> Credit/Debit Card
+                        <!-- Dibetulkan ke folder relatif img/ -->
+                        <img src="img/cards.png" alt="Cards" class="pay-logo-img" onerror="this.style.display='none'">
+                    </label>
+                    <label class="pay-option">
+                        <input type="radio" name="payment_opt"> Maybank FPX Transfer
+                        <img src="img/maybank.png" alt="Maybank" class="pay-logo-img" onerror="this.style.display='none'">
+                    </label>
+                    <label class="pay-option">
+                        <input type="radio" name="payment_opt"> Touch 'n Go eWallet
+                    </label>
+                </div>
+                <button type="submit" class="luxury-buy-btn" style="margin-top: 30px; width: 100%;">PLACE ORDER</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT SLIDER PAGE ================= -->
+    <section id="about-page" class="view-section hidden">
+        <div class="product-top-nav about-nav">
+            <button onclick="showSection('home-page')" class="top-nav-icon light-icon"><i class="fa-solid fa-house"></i></button>
+            <div class="top-nav-brand light-brand"><h2>CharlotteTilbury</h2></div>
+        </div>
+
+        <div class="about-slider-container">
+            <!-- SLAID 1 -->
+            <div class="about-slide active">
+                <img src="img/pic4.jpg" class="slide-bg-img" alt="Background 1">
+                <div class="dark-overlay"></div>
+                <div class="slide-content-overlay first-slide-card">
+                    <h1>Welcome to the Pillow Talk Glow Up: University Campus Tour!</h1>
+                    <div class="glass-text-box">
+                        <p>Charlotte Tilbury is bringing the magic of Hollywood to Malaysia’s top campuses with an exclusive, high-stakes makeup artistry competition. Our mission is to empower the next generation of Malaysian beauty creators, bridging luxury glamour with Gen Z culture through hands-on experience with the all-new Pillow Talk Luxury Edition. We challenge students to showcase their ultimate, humid-proof glow, celebrating diverse skin tones and unleashing true confidence because as Charlotte says, "Give everyone the right makeup and they can conquer the world!"</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLAID 2 -->
+            <div class="about-slide">
+                <img src="img/pic3.jpg" class="slide-bg-img" alt="Background 2">
+                <div class="dark-overlay"></div>
+                <div class="slide-content-overlay full-slide-width">
+                    <h1 class="centered-slide-title">MORE ABOUT THE EVENT</h1>
+                    <div class="three-cards-grid">
+                        <div class="about-info-card">
+                            <h3>The VIP Perks</h3>
+                            <p>Score an exclusive Charlotte Tilbury velvet pouch, mini Magic Cream, and deluxe lipstick. Luxury goodies await the first 50 arrivals at each campus.</p>
+                        </div>
+                        <div class="about-info-card">
+                            <h3>The Masterclass</h3>
+                            <p>Learn the legendary "Prime, Enhance, Smoke, Pop" application routine live from Charlotte's global pro artistry team. Flawless skills, guaranteed.</p>
+                        </div>
+                        <div class="about-info-card">
+                            <h3>The Glow Formula</h3>
+                            <p>Engineered with a zero-friction pigment matrix and high light-reflection coefficient. It glides like silk and shines bright all day, even in high humidity.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLAID 3 -->
+            <div class="about-slide">
+                <img src="img/megan.jpg" class="slide-bg-img" alt="Background 3">
+                <div class="dark-overlay"></div>
+                <div class="slide-content-overlay first-slide-card">
+                    <h1 style="color: #fff; font-size: 2.5rem; margin-bottom: 15px;">EXCLUSIVE BEAUTY MASTERCLASS</h1>
+                    <div class="glass-text-box" style="border-color: var(--ct-gold);">
+                        <p style="text-align: center;">Get up close and personal with master trainers. Discover celebrity beauty secrets, shading techniques tailored for Asian undertones, and secure custom matching for your perfect foundation and Pillow Talk tone match.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLAID 4 -->
+            <div class="about-slide">
+                <img src="img/charlotte.jpg" class="slide-bg-img" alt="Background 4">
+                <div class="dark-overlay"></div>
+                <div class="slide-content-overlay registration-box">
+                    <h1>CAMPUS TOUR REGISTRATION</h1>
+                    <p>Be part of the exclusive beauty experience. Register below!</p>
+                    <form onsubmit="alert('Congratulations! Your Campus Tour reservation is confirmed.'); event.preventDefault();" class="reg-form">
+                        <input type="text" placeholder="Full Name" required>
+                        <input type="email" placeholder="Student Email Address" required>
+                        <select required>
+                            <option value="">Choose Your Campus</option>
+                            <option value="taylors">Taylor's University</option>
+                            <option value="sunway">Sunway University</option>
+                            <option value="um">Universiti Malaya (UM)</option>
+                            <option value="uitm">UiTM</option>
+                        </select>
+                        <button type="submit" class="luxury-buy-btn" style="width: 100%;">SUBMIT REGISTRATION</button>
+                    </form>
+                </div>
+            </div>
+
+            <button class="slider-arrow arrow-left" onclick="moveSlide(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="slider-arrow arrow-right" onclick="moveSlide(1)"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

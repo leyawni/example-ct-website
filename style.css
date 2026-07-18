@@ -1,0 +1,25 @@
+/* ================= CSS TAMBAHAN UNTUK BACKGROUND SLIDER ================= */
+.slide-bg-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.dark-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Malapkan gambar sebanyak 40% */
+    z-index: 2;
+}
+
+/* Memastikan kandungan kad duduk di atas gambar dan lapisan hitam */
+.slide-content-overlay {
+    z-index: 10 !important;
+}
